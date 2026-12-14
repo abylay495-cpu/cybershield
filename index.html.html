@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberShield Platform</title>
+<meta name="claude:search" content="CyberShield — киберқауіпсіздік порталының бір беттік сайты: шабуыл мониторингі, инцидент тіркеу формасы, фишингке тест, құпиясөз тексеру, қаржы калькуляторы және QR-код генераторы. Қараңғы көк фон, көгілдір акцент, дашборд графиктері. Landing page, SOC портал, кибергигиена сайты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060b17;--bg2:#0a1224;--panel:#0f1a31;--line:#1d2b4a;--ink:#eaf0fd;--mut:#9aa9c9;--acc:#22d3ee;--blue:#3b82f6;--ok:#10b981;--warn:#f59e0b;--bad:#f43f5e;--vio:#8b5cf6;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.2vw,56px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:18px;font-family:Inter,sans-serif;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.lead{color:var(--mut);font-size:17px;max-width:680px}
+.head{margin-bottom:40px}
+.tag{display:inline-block;font:500 13px "JetBrains Mono",monospace;color:var(--acc);background:#22d3ee14;border:1px solid #22d3ee40;border-radius:99px;padding:4px 12px;margin-bottom:14px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card p{color:var(--mut);font-size:15px;margin:0}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:1px solid transparent;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--acc);color:#04111c}
+.btn.s{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.s:hover{background:var(--panel)}
+.btn.g{background:var(--ok);color:#03150e}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#081022;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.f{margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mono{font-family:"JetBrains Mono",monospace}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:#060b17e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Unbounded,sans-serif;color:var(--ink);text-decoration:none;flex:none}
+.logo b{color:var(--acc)}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--ink);background:var(--panel)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:46px;height:46px;cursor:pointer}
+@media(max-width:1140px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 20px}.links.open{display:flex}.links a{padding:12px}.burger{display:block}.navcta{display:none}}
+
+/* hero */
+.hero{padding:72px 0 80px;border:0;background:radial-gradient(900px 500px at 85% 10%,#22d3ee1f,transparent 60%),radial-gradient(700px 500px at 0% 100%,#3b82f61a,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:920px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1 span{color:var(--acc)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px}
+.stats div b{display:block;font:700 26px Unbounded,sans-serif}
+.stats div span{color:var(--mut);font-size:13px}
+.mon{background:linear-gradient(180deg,#0f1a31,#0a1224);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 80px #0008}
+.mon-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-weight:600}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #10b98199;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #10b98100}100%{box-shadow:0 0 0 0 #10b98100}}
+.radar{position:relative;aspect-ratio:2/1;border-radius:14px;background:#06101f;border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
+.radar svg{width:100%;height:100%;display:block}
+.sweep{transform-origin:50% 100%;animation:sweep 5s linear infinite}
+@keyframes sweep{from{transform:rotate(-90deg)}to{transform:rotate(90deg)}}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px}
+.feed li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;background:#081022;border:1px solid var(--line);border-radius:10px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill.bad{background:#f43f5e22;color:#fb7185}.pill.warn{background:#f59e0b22;color:#fbbf24}.pill.ok{background:#10b98122;color:#34d399}.pill.info{background:#3b82f622;color:#60a5fa}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.steps .card{position:relative;padding-top:56px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:24px;width:28px;height:28px;border-radius:8px;background:var(--acc);color:#04111c;font-weight:700;display:grid;place-items:center;font-size:14px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}
+@media(max-width:920px){.quiz{grid-template-columns:1fr}}
+.mail{background:#f8fafc;color:#0f172a;border-radius:14px;overflow:hidden;font-size:15px}
+.mail-h{padding:14px 18px;border-bottom:1px solid #e2e8f0;font-size:14px;line-height:1.5}
+.mail-h b{color:#0f172a}
+.mail-b{padding:18px}
+.mail-b a{color:#2563eb}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.verdict{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:15px;display:none}
+.verdict.show{display:block}
+.verdict.y{background:#10b98118;border:1px solid #10b98155}
+.verdict.n{background:#f43f5e18;border:1px solid #f43f5e55}
+
+/* dashboard */
+.kpi b{display:block;font:700 clamp(28px,3vw,36px) Unbounded,sans-serif;margin-top:6px}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi em{font-style:normal;font-size:13px;font-weight:600}
+.donut-w{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.donut{width:190px;aspect-ratio:1;border-radius:50%;position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:28px;border-radius:50%;background:var(--panel)}
+.donut-c{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center;font-size:13px;color:var(--mut)}
+.donut-c b{display:block;font:700 28px Unbounded,sans-serif;color:var(--ink)}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.leg li{display:flex;align-items:center;gap:10px}
+.leg i{width:12px;height:12px;border-radius:3px;flex:none}
+.leg b{margin-left:auto;padding-left:16px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:220px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:12px;color:var(--mut)}
+.bar i{width:100%;max-width:52px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--acc),var(--blue));transition:height .8s}
+.bar b{color:var(--ink);font-size:13px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink);font-weight:500;min-height:44px}
+.radios input{width:auto;min-height:0;accent-color:var(--acc)}
+.radios label:has(input:checked){border-color:var(--acc);background:#22d3ee12}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+
+/* tools */
+.meter{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;font-size:14px}
+.checks li:before{content:"✕";display:inline-block;width:20px;color:var(--bad)}
+.checks li.y:before{content:"✓";color:var(--ok)}
+.out{margin-top:18px;padding:16px;border-radius:12px;background:#081022;border:1px solid var(--line);display:none}
+.out.show{display:block}
+.note{font-size:13px;color:#fbbf24;background:#f59e0b14;border:1px solid #f59e0b40;border-radius:10px;padding:10px 12px;margin-bottom:16px}
+.qr{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:center}
+@media(max-width:760px){.qr{grid-template-columns:1fr}}
+.qrbox{background:#fff;border-radius:16px;padding:20px;display:grid;place-items:center;aspect-ratio:1;max-width:280px;width:100%;margin:0 auto}
+.qrbox img,.qrbox canvas{max-width:100%;height:auto!important}
+
+/* pricing */
+.price{display:flex;flex-direction:column}
+.price.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 20px 60px #22d3ee1a}
+.price .amt{font:700 32px Unbounded,sans-serif;margin:8px 0 4px}
+.price ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px;font-size:15px;color:var(--mut);flex:1}
+.price li:before{content:"✓";color:var(--acc);margin-right:10px;font-weight:700}
+
+/* help */
+.sos{background:linear-gradient(135deg,#3b0a1a,#1a0f2e);border:1px solid #f43f5e55;border-radius:20px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+@media(max-width:860px){.sos{grid-template-columns:1fr}}
+.sos ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.hot-n{display:flex;align-items:center;gap:16px;padding:16px;background:#0006;border-radius:14px;margin-bottom:12px}
+.hot-n b{font:700 28px Unbounded,sans-serif;color:#fb7185;min-width:80px}
+
+/* faq */
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;padding:18px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{padding:0 22px 18px;color:var(--mut);margin:0}
+
+footer{border-top:1px solid var(--line);padding:48px 0 32px;background:#040812}
+footer .grid{grid-template-columns:2fr repeat(auto-fit,minmax(160px,1fr))}
+footer a{display:block;color:var(--mut);text-decoration:none;font-size:14px;padding:4px 0}
+footer a:hover{color:var(--ink)}
+footer h4{font-size:14px;margin:0 0 10px}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--panel);border:1px solid var(--acc);color:var(--ink);padding:14px 20px;border-radius:12px;z-index:99;transition:transform .3s;max-width:calc(100% - 32px);font-size:15px}
+.toast.show{transform:translate(-50%,0)}
+.up{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.up.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 3 6 8.5v10.2C6 27.3 12 34.6 20 37c8-2.4 14-9.7 14-18.3V8.5L20 3Z" fill="#22d3ee22" stroke="#22d3ee" stroke-width="2"/><path d="m13.5 20 4.5 4.5 8.5-9" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Cyber<b>Shield</b>
+    </a>
+    <div class="links" id="links">
+      <a href="#threats">Қауіптер</a>
+      <a href="#features">Мүмкіндіктер</a>
+      <a href="#quiz">Фишинг тест</a>
+      <a href="#dash">Аналитика</a>
+      <a href="#report">Инцидент</a>
+      <a href="#tools">Құралдар</a>
+      <a href="#pricing">Тарифтер</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn p navcta" href="#report">Инцидент тіркеу</a>
+    <button class="burger" id="burger" aria-label="Мәзір" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">● MVP · Ақпараттық қауіпсіздік жүйесі</span>
+      <h1>Бизнесіңізді кибершабуылдан <span>бір платформада</span> қорғаңыз</h1>
+      <p class="lead">CyberShield — инциденттерді тіркеу, қауіп деңгейін бағалау, нақты уақыттағы аналитика және қызметкерлерді оқыту бір жерде. Шағын және орта бизнеске арналған.</p>
+      <div class="row">
+        <a class="btn p" href="#report">Инцидентті тіркеу</a>
+        <a class="btn s" href="#quiz">Фишингке тест тапсыру →</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="98.4" data-dec="1">0</b><span>Қорғаныс деңгейі, %</span></div>
+        <div><b data-count="4.2" data-dec="1">0</b><span>Орташа жауап, минут</span></div>
+        <div><b data-count="1420">0</b><span>Бұғатталған шабуыл</span></div>
+      </div>
+    </div>
+    <div class="mon" aria-label="Шабуыл мониторингі (демо)">
+      <div class="mon-h"><span class="live">Тікелей мониторинг</span><span class="mut mono" id="clock">--:--:--</span></div>
+      <div class="radar">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet">
+          <defs><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="#1d2b4a" fill="none"><path d="M40 200a160 160 0 0 1 320 0"/><path d="M90 200a110 110 0 0 1 220 0"/><path d="M140 200a60 60 0 0 1 120 0"/><path d="M200 200V40M200 200 87 87M200 200l113-113"/></g>
+          <path class="sweep" d="M200 200 200 40A160 160 0 0 1 250 48Z" fill="url(#sw)"/>
+          <g id="blips"></g>
+          <circle cx="200" cy="200" r="10" fill="#22d3ee"/>
+          <text x="200" y="185" fill="#9aa9c9" font-size="11" text-anchor="middle" font-family="Inter">Сіздің желіңіз</text>
+        </svg>
+      </div>
+      <ul class="feed" id="feed"></ul>
+      <p class="small mut" style="margin:10px 0 0">Демо деректер: мысал ретінде көрсетілген.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THREATS -->
+<section id="threats" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Мәселе</span><h2>Бизнеске қауіп төндіретін 4 негізгі шабуыл</h2><p class="lead">Шабуылдардың көбі техникадан емес, адамнан басталады. Сондықтан платформа қорғаныс пен оқытуды біріктіреді.</p></div>
+    <div class="grid g4" id="threatGrid"></div>
+    <h3 style="margin:48px 0 18px" class="reveal">Кімге арналған</h3>
+    <div class="grid g3" id="audGrid"></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Қалай жұмыс істейді</span><h2>Инциденттен шешімге дейін — 4 қадам</h2></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Шешім</span><h2>CyberShield модульдері</h2><p class="lead">Әр модуль жеке жұмыс істейді, бірақ деректер бір дашбордқа жиналады.</p></div>
+    <div class="grid g3" id="featGrid"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap quiz">
+    <div class="reveal">
+      <span class="tag">Интерактивті симулятор</span>
+      <h2>Фишинг хатты таныйсыз ба?</h2>
+      <p class="lead">Нақты өмірге ұқсас 6 хатты қараңыз. Әрқайсысы — қауіпсіз бе, әлде фишинг пе? Жауаптан кейін түсіндірме шығады.</p>
+      <div class="card" style="margin-top:20px">
+        <div class="row" style="justify-content:space-between"><span class="mut small" id="qNum">Сұрақ 1 / 6</span><span class="small">Ұпай: <b id="qScore">0</b></span></div>
+        <div class="prog"><i id="qBar" style="width:0"></i></div>
+        <div class="row">
+          <button class="btn g" id="qSafe">Қауіпсіз</button>
+          <button class="btn" style="background:var(--bad);color:#fff" id="qPhish">Фишинг</button>
+          <button class="btn s" id="qNext" hidden>Келесі →</button>
+        </div>
+        <div class="verdict" id="qVerdict"></div>
+      </div>
+    </div>
+    <div class="mail" id="mail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dash" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Нәтижелер</span><h2>Фишинг — барлық инциденттің 42%-ы</h2><p class="lead">Соңғы 30 күндегі жүйе статистикасы. Шабуылдар маусымда шыңына жетті, бірақ бұғаттау деңгейі 98%-дан жоғары сақталды.</p></div>
+    <div class="grid g4" id="kpis" style="margin-bottom:18px"></div>
+    <div class="grid g2">
+      <div class="card"><h3>Инцидент түрлері <span class="mut small">· 30 күн</span></h3><div class="donut-w" style="margin-top:18px"><div class="donut" id="donut"><div class="donut-c"><div><b id="donutTotal">0</b>инцидент</div></div></div><ul class="leg" id="leg"></ul></div></div>
+      <div class="card"><h3>Айлық шабуылдар <span class="mut small">· 2026</span></h3><div class="bars" id="bars"></div></div>
+    </div>
+    <p class="small mut" style="margin-top:14px">Дашбордтағы сандар — MVP үшін мысал деректер.</p>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Кері байланыс</span><h2>Инцидентті тіркеу</h2><p class="lead">Күдікті хат, вирус немесе бөтен кіру байқадыңыз ба? Форманы толтырыңыз — өтінім журналға бірден түседі.</p></div>
+    <div class="grid g2">
+      <form class="card" id="incForm" novalidate>
+        <div class="grid g2" style="gap:0 16px">
+          <div class="f"><label for="iName">Аты-жөні</label><input id="iName" required placeholder="Мысалы: Айгерім С."></div>
+          <div class="f"><label for="iDep">Бөлім</label><select id="iDep"><option>Бухгалтерия</option><option>IT бөлімі</option><option>Сату</option><option>Басшылық</option><option>Басқа</option></select></div>
+        </div>
+        <div class="f"><label for="iType">Инцидент түрі</label><select id="iType"><option>Фишингтік хат</option><option>Зиянды файл / вирус</option><option>Аккаунтқа бөтен кіру</option><option>Деректердің жылыстауы</option><option>Сайт / сервер істемейді</option></select></div>
+        <div class="f"><label>Маңыздылық деңгейі</label><div class="radios">
+          <label><input type="radio" name="sev" value="Төмен">Төмен</label>
+          <label><input type="radio" name="sev" value="Орташа" checked>Орташа</label>
+          <label><input type="radio" name="sev" value="Жоғары">Жоғары</label>
+          <label><input type="radio" name="sev" value="Критикалық">Критикалық</label>
+        </div></div>
+        <div class="f"><label for="iDesc">Сипаттама</label><textarea id="iDesc" required placeholder="Не болды? Қашан? Қандай файл немесе сілтеме?"></textarea></div>
+        <button class="btn p" style="width:100%">Өтінімді жіберу</button>
+        <p class="small mut" style="margin:12px 0 0">MVP режимі: өтінімдер осы браузерде сақталады.</p>
+      </form>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">Соңғы инциденттер</h3><span class="live small">Live</span></div>
+        <table class="stack"><thead><tr><th>Уақыт</th><th>Қызметкер</th><th>Түрі</th><th>Деңгей</th><th>Статус</th></tr></thead><tbody id="incBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Тегін құралдар</span><h2>Қауіпсіздік және қаржы калькуляторлары</h2></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Құпиясөз беріктігін тексеру</h3>
+        <div class="note">Нақты құпиясөзіңізді енгізбеңіз — ұқсас мысал жазыңыз. Тексеру тек браузерде жүреді, ешқайда жіберілмейді.</div>
+        <div class="f"><label for="pw">Құпиясөз мысалы</label><input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="Мысалы: Turan2026!#"></div>
+        <div class="meter"><i id="pwBar"></i></div>
+        <div class="row" style="justify-content:space-between"><b id="pwLbl">—</b><span class="small mut" id="pwTime"></span></div>
+        <ul class="checks" id="pwChecks"></ul>
+        <div class="grid g2" style="gap:0 16px;margin-top:20px">
+          <div class="f"><label for="tfa">Екі факторлы аутентификация (2FA)</label><select id="tfa"><option value="1">Қосулы</option><option value="0">Өшірулі</option></select></div>
+          <div class="f"><label for="clicks">Күдікті сілтемелерге өту (айына)</label><input id="clicks" type="number" min="0" value="0"></div>
+        </div>
+        <button class="btn p" id="secBtn">Қорғаныс индексін есептеу</button>
+        <div class="out" id="secOut"></div>
+      </div>
+      <div class="card">
+        <h3>Қаржылық баланс калькуляторы</h3>
+        <p style="margin-bottom:18px">Айлық кіріс, шығыс және жинақ мақсатыңызды енгізіңіз.</p>
+        <div class="f"><label for="inc">Айлық кіріс, ₸</label><input id="inc" type="number" min="0" placeholder="350000"></div>
+        <div class="f"><label for="exp">Айлық шығыс, ₸</label><input id="exp" type="number" min="0" placeholder="220000"></div>
+        <div class="f"><label for="goal">Жинақ мақсаты, % кірістен</label><input id="goal" type="number" min="0" max="100" placeholder="20"></div>
+        <button class="btn g" id="finBtn">Балансты есептеу</button>
+        <div class="out" id="finOut"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="qr">
+        <div>
+          <h3>QR-код генераторы</h3>
+          <p style="margin-bottom:18px">Сайтқа, Google Forms немесе кез келген сілтемеге QR-код жасаңыз. Плакатқа, визиткаға немесе таныстыруға ыңғайлы.</p>
+          <div class="f"><label for="qrIn">Сілтеме немесе мәтін</label><input id="qrIn" value="https://sites.google.com/turan-edu.kz/cybershieldplatform"></div>
+          <div class="row"><button class="btn p" id="qrDl">PNG жүктеп алу</button><button class="btn s" id="qrReset">Сайт сілтемесін қою</button></div>
+          <p class="small mut" id="qrMsg" style="margin:12px 0 0"></p>
+        </div>
+        <div class="qrbox" id="qrBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Тарифтер</span><h2>Компания көлеміне сай жоспар</h2><p class="lead">MVP кезеңіндегі болжамды бағалар.</p></div>
+    <div class="grid g3" id="priceGrid"></div>
+  </div>
+</section>
+
+<!-- SOS -->
+<section id="sos" class="alt">
+  <div class="wrap">
+    <div class="sos reveal">
+      <div>
+        <span class="tag" style="color:#fb7185;border-color:#f43f5e66;background:#f43f5e14">Шұғыл көмек</span>
+        <h2>Шабуылға ұшырадыңыз ба? Алғашқы 5 қадам</h2>
+        <ol>
+          <li>Құрылғыны интернеттен ажыратыңыз (Wi-Fi, кабель).</li>
+          <li>Ештеңені өшірмеңіз және жоймаңыз — дәлелдер сақталсын.</li>
+          <li>Басқа құрылғыдан құпиясөздерді ауыстырып, 2FA қосыңыз.</li>
+          <li>Банкке хабарласып, карталарды уақытша бұғаттаңыз.</li>
+          <li>Инцидентті тіркеп, мамандарға хабарлаңыз.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="hot-n"><b>1400</b><div><strong>KZ-CERT</strong><br><span class="small mut">Қазақстанның компьютерлік инциденттерге әрекет ету қызметі</span></div></div>
+        <div class="hot-n"><b>102</b><div><strong>Полиция</strong><br><span class="small mut">Алаяқтық пен ақша ұрлығы туралы арыз</span></div></div>
+        <a class="btn p" href="#report" style="width:100%">Платформада тіркеу</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="head reveal" style="text-align:center"><span class="tag">FAQ</span><h2>Жиі қойылатын сұрақтар</h2></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="logo" href="#top" style="padding:0;margin-bottom:12px"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 6 8.5v10.2C6 27.3 12 34.6 20 37c8-2.4 14-9.7 14-18.3V8.5L20 3Z" fill="#22d3ee22" stroke="#22d3ee" stroke-width="2"/><path d="m13.5 20 4.5 4.5 8.5-9" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cyber<b>Shield</b></a>
+        <p class="small mut" style="max-width:340px">Киберқауіпсіздік пен қаржылық сауаттылықты біріктіретін бірыңғай веб-портал.</p>
+        <div id="contacts" class="small"></div>
+      </div>
+      <div><h4>Платформа</h4><a href="#features">Модульдер</a><a href="#dash">Аналитика</a><a href="#report">Инцидент тіркеу</a><a href="#pricing">Тарифтер</a></div>
+      <div><h4>Құралдар</h4><a href="#quiz">Фишинг тест</a><a href="#tools">Құпиясөз тексеру</a><a href="#tools">Қаржы калькуляторы</a><a href="#tools">QR генератор</a></div>
+      <div><h4>Көмек</h4><a href="#sos">Шұғыл көмек</a><a href="#faq">FAQ</a></div>
+    </div>
+    <div class="copy"><span>© 2026 CyberShield Platform</span><span>Жасалған: Turan · MVP v3.0</span></div>
+  </div>
+</footer>
+
+<button class="up" id="up" aria-label="Жоғары">↑</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ====== ӨЗІҢІЗДІҢ БАЙЛАНЫСТАРЫҢЫЗДЫ ОСЫНДА ЖАЗЫҢЫЗ ====== */
+const CONFIG = {
+  email: '',      // мысалы: 'cybershield@mail.kz'
+  telegram: '',   // мысалы: 'https://t.me/cybershield'
+  phone: ''       // мысалы: '+7 700 000 00 00'
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I = { // icons
+  mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',
+  bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2M8 7 6 4M16 7l2-3"/>',
+  net:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+  biz:'<path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/>',
+  head:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  gauge:'<path d="M12 14 16 9"/><path d="M3.5 18a10 10 0 1 1 17 0"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+};
+const ic = (k,c) => `<div class="ico" style="background:${c}1f;color:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></div>`;
+const cards = (arr) => arr.map(([k,c,t,d]) => `<div class="card reveal">${ic(k,c)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+$('#threatGrid').innerHTML = cards([
+  ['mail','#f43f5e','Фишингтік шабуылдар','Банк, пошта немесе басшы атынан жалған хат жіберіп, құпиясөз бен карта деректерін ұрлау.'],
+  ['bug','#f59e0b','Зиянды бағдарлама','Вирустар мен шифрлаушы трояндар файлдарды бұғаттап, төлем талап етеді.'],
+  ['net','#8b5cf6','DDoS шабуылдары','Серверге жалған трафик жіберіп, сайт пен онлайн-сервистерді тоқтату.'],
+  ['user','#22d3ee','Ішкі қауіптер','Қызметкердің абайсыздығынан немесе әдейі әрекетінен деректердің сыртқа шығуы.']
+]);
+$('#audGrid').innerHTML = cards([
+  ['shield','#22d3ee','АҚ мамандары мен IT әкімшілер','Инфрақұрылымды бақылау және инциденттерді жедел тіркеу.'],
+  ['biz','#3b82f6','Шағын және орта бизнес иелері','Қымбат SOC жалдамай-ақ компанияның қауіпсіздігін бақылау.'],
+  ['head','#10b981','Қолдау көрсету топтары','Қызметкерлерден түскен шағымдарды бір жүйеде өңдеу.']
+]);
+$('#steps').innerHTML = [
+  ['Тіркеу','Қызметкер күдікті оқиғаны форма арқылы 1 минутта хабарлайды.'],
+  ['Бағалау','Жүйе инцидент түрі мен маңыздылығына қарай тәуекел ұпайын береді.'],
+  ['Әрекет','Жауапты маманға хабарлама келеді, статус «Өңделуде» болады.'],
+  ['Талдау','Барлық деректер дашбордқа түсіп, апталық есеп жасалады.']
+].map(([t,d]) => `<div class="card reveal"><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('#featGrid').innerHTML = cards([
+  ['list','#22d3ee','Инциденттер журналы','Әр өтінім автоматты нөмір, уақыт және статус алады.'],
+  ['gauge','#f59e0b','Тәуекел скорингі','Төмен, орташа, жоғары және критикалық деңгейлер бойынша бағалау.'],
+  ['chart','#8b5cf6','Нақты уақыт аналитикасы','Шабуыл динамикасы мен инцидент үлесі интерактивті графиктерде.'],
+  ['cap','#10b981','Кибергигиена тренажері','Фишингті тану бойынша тест пен түсіндірмелер.'],
+  ['lock','#3b82f6','Құпиясөз аудиті','Беріктігін және бұзуға кететін уақытты бағалау.'],
+  ['bell','#f43f5e','Шұғыл көмек','Шабуыл кезіндегі нұсқаулық және KZ-CERT байланысы.']
+]);
+
+/* ---------- hero counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('vis');
+  const el = e.target;
+  if (el.dataset.count) {
+    const to = +el.dataset.count, dec = +(el.dataset.dec||0), t0 = performance.now();
+    const step = t => { const k = Math.min(1,(t-t0)/1200); el.textContent = (to*(1-(1-k)**3)).toLocaleString('ru-RU',{minimumFractionDigits:dec,maximumFractionDigits:dec}); if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  io.unobserve(el);
+}),{threshold:.15});
+document.querySelectorAll('.reveal,[data-count]').forEach(el => io.observe(el));
+
+/* ---------- live feed ---------- */
+const evs = [
+  ['bad','Бұғатталды','Фишингтік хат · bank-kz-verify.com'],
+  ['warn','Ескерту','5 сәтсіз кіру әрекеті · 185.22.x.x'],
+  ['ok','Таза','Тіркеме тексерілді · invoice.pdf'],
+  ['bad','Бұғатталды','Троян · update_setup.exe'],
+  ['info','Ақпарат','Жаңа құрылғыдан кіру · Алматы'],
+  ['warn','Ескерту','DDoS белгілері · 12k сұраныс/сек'],
+  ['ok','Таза','VPN қосылымы расталды']
+];
+const feed = $('#feed'), blips = $('#blips');
+let fi = 0;
+const pushEv = () => {
+  const [c,l,t] = evs[fi++ % evs.length];
+  const now = new Date().toLocaleTimeString('ru-RU');
+  feed.insertAdjacentHTML('afterbegin', `<li><span class="pill ${c}">${l}</span><span>${t}</span><span class="mut mono">${now.slice(0,5)}</span></li>`);
+  while (feed.children.length > 4) feed.lastElementChild.remove();
+  const a = Math.PI*(0.1+Math.random()*0.8), r = 40+Math.random()*110;
+  const col = {bad:'#f43f5e',warn:'#f59e0b',ok:'#10b981',info:'#3b82f6'}[c];
+  const x = 200-Math.cos(a)*r, y = 200-Math.sin(a)*r;
+  blips.insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="5" fill="${col}"><animate attributeName="opacity" from="1" to="0" dur="6s" fill="freeze"/></circle>`);
+  while (blips.children.length > 6) blips.firstElementChild.remove();
+};
+for (let i=0;i<4;i++) pushEv();
+setInterval(pushEv, 2600);
+setInterval(() => $('#clock').textContent = new Date().toLocaleTimeString('ru-RU'), 1000);
+
+/* ---------- quiz ---------- */
+const Q = [
+  {from:'Kaspi Bank &lt;security@kaspi-bank-kz.top&gt;', sub:'Шотыңыз бұғатталды!', body:'Құрметті клиент! Күдікті әрекетке байланысты картаңыз 24 сағатқа бұғатталды. Растау үшін <a>kaspi-verify.top/login</a> сілтемесіне өтіп, карта нөмірі мен CVV енгізіңіз.', phish:true, why:'Домен ресми емес (.top), шұғылдық тудырады және CVV сұрайды. Банк ешқашан CVV сұрамайды.'},
+  {from:'Google &lt;no-reply@accounts.google.com&gt;', sub:'Жаңа құрылғыдан кіру', body:'Сіздің аккаунтыңызға Windows құрылғысынан кірді. Егер бұл сіз болсаңыз, ештеңе істеудің қажеті жоқ. Болмаса, аккаунт параметрлерінен тексеріңіз.', phish:false, why:'Ресми домен, сілтемеге өтуді талап етпейді, деректер сұрамайды. Бұл қалыпты хабарлама.'},
+  {from:'Директор Ахметов &lt;director.ahmetov@gmail.com&gt;', sub:'Шұғыл! Төлем керек', body:'Сәлем, қазір кеңестемін, қоңырау шала алмаймын. Серіктеске бүгін 2 400 000 ₸ аудару керек, реквизиттерді тіркедім. Ешкімге айтпа, кейін түсіндіремін.', phish:true, why:'CEO-алаяқтық: жеке Gmail, құпиялылық пен асығыстық, ақша аудару талабы. Басшымен басқа арна арқылы растаңыз.'},
+  {from:'HR бөлімі &lt;hr@company.kz&gt;', sub:'Желтоқсан айының демалыс кестесі', body:'Әріптестер, жаңа жылдық демалыс кестесі ішкі порталда жарияланды. Сұрақтар болса, HR бөліміне жазыңыз.', phish:false, why:'Компанияның ішкі домені, тіркеме мен күдікті сілтеме жоқ, ештеңе талап етпейді.'},
+  {from:'Kazpost &lt;delivery@kazpost-track.info&gt;', sub:'Сәлемдемеңіз жеткізілмеді', body:'Мекенжай толық емес болғандықтан, сәлемдеме қоймада тұр. Қайта жеткізу үшін 450 ₸ төлеңіз: <a>kazpost-track.info/pay</a>', phish:true, why:'Ресми емес домен, күтпеген шағын төлем — карта деректерін ұрлаудың классикалық тәсілі.'},
+  {from:'IT қолдау &lt;it-support@company.kz&gt;', sub:'Құпиясөзіңіздің мерзімі бітеді', body:'Құпиясөзді сақтау үшін тіркелген <b>Password_Update.html</b> файлын ашып, ағымдағы құпиясөзді енгізіңіз.', phish:true, why:'Домен таныс болса да, HTML-тіркеме арқылы құпиясөз сұрау — фишинг. Жіберуші жалған болуы мүмкін; IT ешқашан құпиясөз сұрамайды.'}
+];
+let qi = 0, score = 0;
+const showQ = () => {
+  const q = Q[qi];
+  $('#mail').innerHTML = `<div class="mail-h"><div><b>Кімнен:</b> ${q.from}</div><div><b>Тақырып:</b> ${q.sub}</div></div><div class="mail-b">${q.body}</div>`;
+  $('#qNum').textContent = `Сұрақ ${qi+1} / ${Q.length}`;
+  $('#qBar').style.width = (qi/Q.length*100)+'%';
+  $('#qVerdict').className = 'verdict';
+  $('#qSafe').hidden = $('#qPhish').hidden = false; $('#qNext').hidden = true;
+};
+const answer = phish => {
+  const q = Q[qi], ok = phish === q.phish;
+  if (ok) score++;
+  $('#qScore').textContent = score;
+  const v = $('#qVerdict');
+  v.className = 'verdict show ' + (ok?'y':'n');
+  v.innerHTML = `<b>${ok?'Дұрыс!':'Қате.'}</b> Бұл — ${q.phish?'фишинг':'қауіпсіз хат'}. ${q.why}`;
+  $('#qSafe').hidden = $('#qPhish').hidden = true; $('#qNext').hidden = false;
+  $('#qNext').textContent = qi === Q.length-1 ? 'Нәтижені көру' : 'Келесі →';
+};
+$('#qSafe').onclick = () => answer(false);
+$('#qPhish').onclick = () => answer(true);
+$('#qNext').onclick = () => {
+  if (++qi < Q.length) return showQ();
+  $('#qBar').style.width = '100%';
+  const pct = Math.round(score/Q.length*100);
+  const msg = pct===100?'Тамаша! Сіз фишингті сенімді танисыз.':pct>=67?'Жақсы, бірақ кейбір белгілерді қайталаңыз.':'Абай болыңыз — кибергигиена курсы сізге пайдалы.';
+  $('#mail').innerHTML = `<div class="mail-b" style="text-align:center;padding:40px 24px"><div style="font:700 56px Unbounded,sans-serif;color:#0891b2">${score}/${Q.length}</div><p style="font-size:17px;margin:10px 0 0">${msg}</p></div>`;
+  $('#qVerdict').className = 'verdict';
+  $('#qNext').textContent = 'Қайта бастау';
+  $('#qNext').onclick = () => { qi = 0; score = 0; $('#qScore').textContent = 0; $('#qNext').onclick = nextH; showQ(); };
+};
+const nextH = $('#qNext').onclick;
+showQ();
+
+/* ---------- dashboard ---------- */
+const types = [['Фишинг',42,'#22d3ee'],['Зиянды ПО',27,'#10b981'],['DDoS',18,'#8b5cf6'],['Ішкі қауіп',13,'#f59e0b']];
+let acc = 0;
+$('#donut').style.background = 'conic-gradient(' + types.map(([,v,c]) => `${c} ${acc}% ${acc+=v}%`).join(',') + ')';
+$('#leg').innerHTML = types.map(([n,v,c]) => `<li><i style="background:${c}"></i>${n}<b>${v}%</b></li>`).join('');
+const months = [['Қаң',120],['Ақп',190],['Нау',300],['Сәу',250],['Мам',220],['Мау',340]];
+const mx = Math.max(...months.map(m => m[1]));
+$('#bars').innerHTML = months.map(([m,v]) => `<div class="bar"><b>${v}</b><i style="height:0" data-h="${v/mx*80}%"></i>${m}</div>`).join('');
+new IntersectionObserver((es,o) => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('i').forEach(i => i.style.height = i.dataset.h); o.disconnect(); } }),{threshold:.3}).observe($('#bars'));
+
+/* ---------- incidents ---------- */
+const seed = [
+  {t:'09:45',n:'Айгерім С.',ty:'Аккаунтқа бөтен кіру',s:'Критикалық',st:'Өңделуде'},
+  {t:'08:28',n:'Марат Т.',ty:'Зиянды файл / вирус',s:'Төмен',st:'Шешілді'},
+  {t:'Кеше',n:'Дана К.',ty:'Фишингтік хат',s:'Орташа',st:'Шешілді'}
+];
+let mine = [];
+try { mine = JSON.parse(localStorage.getItem('cs_incidents')||'[]'); } catch(e) {}
+const sevC = {'Төмен':'ok','Орташа':'info','Жоғары':'warn','Критикалық':'bad'};
+const renderInc = () => {
+  $('#incBody').innerHTML = [...mine, ...seed].slice(0,7).map(r => `<tr><td class="mono">${esc(r.t)}</td><td>${esc(r.n)}</td><td>${esc(r.ty)}</td><td><span class="pill ${sevC[r.s]||'info'}">${esc(r.s)}</span></td><td class="mut">${esc(r.st)}</td></tr>`).join('');
+  renderKpi();
+};
+const renderKpi = () => {
+  const total = 24 + mine.length;
+  $('#donutTotal').textContent = total;
+  $('#kpis').innerHTML = [
+    ['Қорғаныс деңгейі','98.4%','+1.2%','var(--ok)'],
+    ['Тіркелген инциденттер',total,'30 күнде','var(--mut)'],
+    ['Шешілген өтінімдер',22,'92%','var(--ok)'],
+    ['Орташа жауап уақыты','4.2 мин','−0.8 мин','var(--ok)']
+  ].map(([l,v,d,c]) => `<div class="card kpi"><span>${l}</span><b>${v}</b><em style="color:${c}">${d}</em></div>`).join('');
+};
+renderInc();
+$('#incForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#iName').value.trim(), d = $('#iDesc').value.trim();
+  if (!n || !d) { toast('Аты-жөні мен сипаттаманы толтырыңыз'); (n?$('#iDesc'):$('#iName')).focus(); return; }
+  const r = {t:new Date().toLocaleTimeString('ru-RU').slice(0,5), n, ty:$('#iType').value, s:document.querySelector('[name=sev]:checked').value, st:'Жаңа', d, dep:$('#iDep').value};
+  mine.unshift(r);
+  try { localStorage.setItem('cs_incidents', JSON.stringify(mine.slice(0,50))); } catch(e) {}
+  renderInc();
+  e.target.reset();
+  toast(`Өтінім қабылданды: INC-2026-${String(24+mine.length).padStart(4,'0')}`);
+});
+
+/* ---------- password ---------- */
+const common = ['123456','password','qwerty','111111','admin','12345678','qwerty123','iloveyou','000000','abc123'];
+const pwChecks = [['8+ таңба',p=>p.length>=8],['12+ таңба (ұсынылады)',p=>p.length>=12],['Бас әріп',p=>/[A-ZА-ЯӘҒҚҢӨҰҮҺІ]/.test(p)],['Кіші әріп',p=>/[a-zа-яәғқңөұүһі]/.test(p)],['Сан',p=>/\d/.test(p)],['Арнайы таңба (!@#…)',p=>/[^\wА-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(p)],['Жиі кездесетін құпиясөз емес',p=>p&&!common.some(c=>p.toLowerCase().includes(c))]];
+const fmtTime = s => s<1?'бірден':s<60?Math.round(s)+' сек':s<3600?Math.round(s/60)+' мин':s<86400?Math.round(s/3600)+' сағ':s<31536000?Math.round(s/86400)+' күн':s<31536000*1e3?Math.round(s/31536000)+' жыл':'мыңдаған жылдар';
+const pwScore = p => {
+  let pool = 0;
+  if (/[a-z]/.test(p)) pool+=26; if (/[A-Z]/.test(p)) pool+=26; if (/\d/.test(p)) pool+=10; if (/[^\w]/.test(p)) pool+=33; if (/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(p)) pool+=42;
+  let bits = p.length*Math.log2(pool||1);
+  if (common.some(c=>p.toLowerCase().includes(c))) bits = Math.min(bits,12);
+  if (/(.)\1{2,}/.test(p)) bits -= 8;
+  return Math.max(0,bits);
+};
+const pwUpd = () => {
+  const p = $('#pw').value, b = pwScore(p);
+  const lv = !p?['—',0,'var(--line)']:b<28?['Өте әлсіз',15,'var(--bad)']:b<40?['Әлсіз',35,'#fb7185']:b<60?['Орташа',60,'var(--warn)']:b<80?['Мықты',82,'var(--ok)']:['Өте мықты',100,'var(--acc)'];
+  $('#pwLbl').textContent = lv[0]; $('#pwBar').style.width = lv[1]+'%'; $('#pwBar').style.background = lv[2];
+  $('#pwTime').textContent = p ? 'Бұзу уақыты ≈ ' + fmtTime(2**b/1e10) : '';
+  $('#pwChecks').innerHTML = pwChecks.map(([t,f]) => `<li class="${f(p)?'y':''}">${t}</li>`).join('');
+};
+$('#pw').addEventListener('input', pwUpd); pwUpd();
+$('#secBtn').onclick = () => {
+  const p = $('#pw').value; if (!p) { toast('Алдымен құпиясөз мысалын енгізіңіз'); $('#pw').focus(); return; }
+  let s = Math.min(50, pwScore(p)/80*50) + (+$('#tfa').value ? 30 : 0) + Math.max(0, 20 - (+$('#clicks').value||0)*5);
+  s = Math.round(s);
+  const [t,c,tip] = s>=80?['Жоғары','var(--ok)','Тамаша! Әдеттеріңізді сақтаңыз.']:s>=50?['Орташа','var(--warn)', +$('#tfa').value?'Құпиясөзді ұзартып, күдікті сілтемелерден сақ болыңыз.':'2FA қосыңыз — бұл қорғанысты бірден күшейтеді.']:['Төмен','var(--bad)','Құпиясөзді ауыстырып, 2FA қосып, фишинг тестінен өтіңіз.'];
+  const o = $('#secOut'); o.classList.add('show');
+  o.innerHTML = `<div class="row" style="justify-content:space-between"><span>Қорғаныс индексі</span><b style="font:700 28px Unbounded,sans-serif;color:${c}">${s}/100</b></div><div class="meter"><i style="width:${s}%;background:${c}"></i></div><p class="small" style="margin:0">Деңгей: <b style="color:${c}">${t}</b>. ${tip}</p>`;
+};
+
+/* ---------- finance ---------- */
+const kzt = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
+$('#finBtn').onclick = () => {
+  const inc = +$('#inc').value, exp = +$('#exp').value, g = +$('#goal').value || 0;
+  if (!inc) { toast('Айлық кірісті енгізіңіз'); $('#inc').focus(); return; }
+  const bal = inc-exp, need = inc*g/100, rate = bal/inc*100, ok = bal >= need;
+  const o = $('#finOut'); o.classList.add('show');
+  const row = (l,v,c='') => `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mut">${l}</span><b style="${c}">${v}</b></div>`;
+  o.innerHTML = row('Айлық қалдық', kzt(bal), bal<0?'color:var(--bad)':'color:var(--ok)') + row('Жинақ мақсаты ('+g+'%)', kzt(need)) + row('Жинақ деңгейі', rate.toFixed(1)+'%') + row('Жылына жинақ', kzt(Math.max(bal,0)*12)) +
+    `<p class="small" style="margin:12px 0 0">${bal<0?'Шығыс кірістен асып тұр. Міндетті емес шығындарды қысқартыңыз.':ok?'Мақсатқа жетіп тұрсыз. Артық қаражатты резерв қорына салыңыз.':'Мақсатқа жету үшін айына тағы '+kzt(need-bal)+' үнемдеу керек.'}</p>`;
+};
+
+/* ---------- QR ---------- */
+const SITE = 'https://sites.google.com/turan-edu.kz/cybershieldplatform';
+let qr = null, qrT;
+const makeQR = () => {
+  const v = $('#qrIn').value.trim() || SITE, box = $('#qrBox');
+  if (typeof QRCode === 'undefined') { box.innerHTML = '<p style="color:#0f172a;text-align:center;font-size:14px">QR кітапханасы жүктелмеді</p>'; return; }
+  box.innerHTML = '';
+  qr = new QRCode(box, {text:v, width:240, height:240, colorDark:'#0a1224', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
+};
+$('#qrIn').addEventListener('input', () => { clearTimeout(qrT); qrT = setTimeout(makeQR, 250); });
+$('#qrReset').onclick = () => { $('#qrIn').value = SITE; makeQR(); };
+$('#qrDl').onclick = () => {
+  const c = $('#qrBox canvas');
+  if (!c) return;
+  try {
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'cybershield-qr.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('#qrMsg').textContent = 'Жүктелмесе: QR суретін тінтуірдің оң жағымен басып, «Сақтау» таңдаңыз.';
+  } catch(e) { $('#qrMsg').textContent = 'QR суретін оң жақпен басып, «Суретті сақтау» таңдаңыз.'; }
+};
+window.addEventListener('load', makeQR);
+
+/* ---------- pricing / faq / contacts ---------- */
+$('#priceGrid').innerHTML = [
+  ['Старт','Тегін','Жеке тұлғалар мен шағын командаларға',['5 қолданушыға дейін','Инцидент журналы','Фишинг тесті','Құпиясөз аудиті'],'s'],
+  ['Бизнес','15 000 ₸','айына, 50 қолданушыға дейін',['Старт жоспарындағы бәрі','Тәуекел скорингі','Толық аналитика дашборды','Апталық PDF есеп','Telegram хабарламалары'],'p'],
+  ['Enterprise','Келісім','ірі ұйымдар мен мекемелерге',['Шексіз қолданушы','Жеке сервер (on-premise)','SIEM жүйелерімен интеграция','24/7 қолдау','Қызметкерлерді оқыту'],'s']
+].map(([n,a,s,f,b],i) => `<div class="card price reveal ${i===1?'hot':''}">${i===1?'<span class="tag" style="align-self:flex-start">Танымал</span>':''}<h3>${n}</h3><div class="amt">${a}</div><span class="mut small">${s}</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${b}" href="#report">${i===2?'Байланысу':'Бастау'}</a></div>`).join('');
+
+$('#faqList').innerHTML = [
+  ['CyberShield деген не?','Бұл шағын және орта бизнеске арналған киберқауіпсіздік порталы: инциденттерді тіркеу, тәуекелді бағалау, аналитика және қызметкерлерді оқыту бір жерде.'],
+  ['Құпиясөз тексергенде деректерім сақтала ма?','Жоқ. Тексеру толығымен браузерде жүреді, ешқандай серверге жіберілмейді. Соған қарамастан нақты құпиясөзді емес, ұқсас мысалды енгізуді ұсынамыз.'],
+  ['Инцидент тіркегеннен кейін не болады?','Өтінім автоматты нөмір алып, журналға түседі. Толық нұсқада жауапты маманға хабарлама жіберіледі және статус өзгерген сайын хабарланады.'],
+  ['Фишинг хатты қалай тануға болады?','Жіберуші доменін тексеріңіз, асығыстыққа сенбеңіз, күтпеген тіркемелерді ашпаңыз және ешқашан CVV, SMS-код немесе құпиясөзді хат арқылы жібермеңіз. Біздің тестпен жаттығыңыз.'],
+  ['Платформа қазір қандай кезеңде?','Қазір MVP (алғашқы жұмыс нұсқасы). Дашбордтағы сандар — мысал деректер. Келесі кезеңде нақты деректер базасы мен Telegram-бот қосылады.']
+].map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+$('#contacts').innerHTML = [
+  CONFIG.email && `<a href="mailto:${esc(CONFIG.email)}">✉ ${esc(CONFIG.email)}</a>`,
+  CONFIG.telegram && `<a href="${esc(CONFIG.telegram)}" target="_blank" rel="noopener">Telegram</a>`,
+  CONFIG.phone && `<a href="tel:${esc(CONFIG.phone.replace(/\s/g,''))}">☎ ${esc(CONFIG.phone)}</a>`
+].filter(Boolean).join('');
+
+/* ---------- nav, toast, up ---------- */
+const links = $('#links');
+$('#burger').onclick = () => { const o = links.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
+links.addEventListener('click', e => { if (e.target.tagName==='A') links.classList.remove('open'); });
+const secs = [...document.querySelectorAll('section[id]')];
+const upBtn = $('#up');
+addEventListener('scroll', () => {
+  upBtn.classList.toggle('show', scrollY > 600);
+  let cur = ''; secs.forEach(s => { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+  links.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#'+cur));
+}, {passive:true});
+upBtn.onclick = () => scrollTo({top:0});
+let tt;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3200); }
+}
+</script>
+</body>
+</html>
